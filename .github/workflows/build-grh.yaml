@@ -9,7 +9,7 @@ name: Build grh
   pull_request:
     branches: [main]
     paths:
-      - 'grh-compact/**'
+      - 'grh/**'
       - '.github/workflows/build-grh.yaml'
   workflow_dispatch:
 
