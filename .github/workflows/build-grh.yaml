@@ -1,0 +1,49 @@
+name: Build grha
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - 'grh/**'
+      - '.github/workflows/build-grh.yaml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'grh-compact/**'
+      - '.github/workflows/build-grh.yaml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    defaults:
+      run:
+        working-directory: grh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build grh
+        run: lake build
+
+      - name: Package grh
+        working-directory: .
+        run: tar -czf grh.tar.gz grh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grh
+          path: grh.tar.gz
