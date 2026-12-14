@@ -1,4 +1,4 @@
-name: Build grha
+name: Build grh
 
 "on":
   push:
