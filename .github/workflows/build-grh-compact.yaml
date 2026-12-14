@@ -1,0 +1,45 @@
+name: Build grh-compact
+
+on:
+  push:
+      branches: [ main ]
+          paths:
+                - 'grh-compact/**'
+                      - '.github/workflows/build-grh-compact.yml'
+                        pull_request:
+                            branches: [ main ]
+                                paths:
+                                      - 'grh-compact/**'
+                                        workflow_dispatch:  # 支持手动触发
+
+                                        jobs:
+                                          build:
+                                              runs-on: ubuntu-latest
+                                                  timeout-minutes: 360  # 建议设置足够长的超时，以防构建时间过长
+
+                                                      defaults:
+                                                            run:
+                                                                    working-directory: ./grh-compact  # 关键：进入子项目目录
+
+                                                                        steps:
+                                                                              - name: Checkout repository
+                                                                                      uses: actions/checkout@v4
+
+                                                                                            - name: Install Lean
+                                                                                                    uses: leanprover/lean-action@v1
+                                                                                                            with:
+                                                                                                                      # lean-action 会自动读取 lean-toolchain 文件并安装对应版本
+                                                                                                                                # 如果遇到问题，也可以手动使用 elan 安装
+                                                                                                                                          auto-config: false
+                                                                                                                                                    use-github-cache: false  # 我们会在下一步手动处理 Mathlib 缓存
+
+                                                                                                                                                          - name: Get Mathlib cache
+                                                                                                                                                                  run: lake exe cache get
+                                                                                                                                                                          # 这一步会下载约 5GB 的 Mathlib 缓存，耗时取决于网络状况
+
+                                                                                                                                                                                - name: Build grh-compact
+                                                                                                                                                                                        run: lake build
+
+                                                                                                                                                                                              - name: Verify axioms (optional)
+                                                                                                                                                                                                      run: lake env lean scripts/PrintAxioms.lean
+                                                                                                                                                                                                              # 可选步骤：确认打印出的公理符合预期（propext, Classical.choice, Quot.sound）
