@@ -1,0 +1,145 @@
+name: Build and Paranoid Check (x64 + arm64)
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - 'grh/**'
+      - 'grh-compact/**'
+      - '.github/workflows/build-grh-compact.yaml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'grh/**'
+      - 'grh-compact/**'
+      - '.github/workflows/build-grh-compact.yaml'
+  workflow_dispatch:
+
+jobs:
+  grh-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: grh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build grh
+        run: lake build
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Paranoid proof check (grh)
+        run: lake check --paranoid
+      - name: Package grh
+        working-directory: .
+        run: tar -czf grh-arm64.tar.gz grh
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grh-arm64
+          path: grh-arm64.tar.gz
+          if-no-files-found: error
+
+  grh-compact-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: grh-compact
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build grh-compact
+        run: lake build
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Paranoid proof check (grh-compact)
+        run: lake check --paranoid
+      - name: Package grh-compact
+        working-directory: .
+        run: tar -czf grh-compact-arm64.tar.gz grh-compact
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grh-compact-arm64
+          path: grh-compact-arm64.tar.gz
+          if-no-files-found: error
+
+  grh-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: grh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build grh
+        run: lake build
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Paranoid proof check (grh)
+        run: lake check --paranoid
+      - name: Package grh
+        working-directory: .
+        run: tar -czf grh-x64.tar.gz grh
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grh-x64
+          path: grh-x64.tar.gz
+          if-no-files-found: error
+
+  grh-compact-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: grh-compact
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build grh-compact
+        run: lake build
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Paranoid proof check (grh-compact)
+        run: lake check --paranoid
+      - name: Package grh-compact
+        working-directory: .
+        run: tar -czf grh-compact-x64.tar.gz grh-compact
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grh-compact-x64
+          path: grh-compact-x64.tar.gz
+          if-no-files-found: error
