@@ -29,13 +29,43 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install bubblewrap
+        working-directory: .
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Clean preinstalled tools
+        working-directory: .
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /opt/google/chrome \
+            /opt/microsoft/msodbcsql* \
+            /usr/lib/postgresql \
+            /usr/lib/mysql \
+            /usr/share/miniconda \
+            /usr/local/share/powershell \
+            /usr/local/graalvm \
+            /usr/local/share/ghcup \
+            /usr/local/lib/ruby \
+            /usr/local/php \
+            /usr/share/sbt \
+            /usr/lib/jvm \
+            /usr/local/share/chromium \
+            /var/lib/docker \
+            /var/lib/apt/lists/* \
+            /var/cache/apt/archives/*.deb || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Build grh
         run: lake build
-      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
-        working-directory: .
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Paranoid proof check (grh)
         run: lake check --paranoid
       - name: Package grh
@@ -61,13 +91,43 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install bubblewrap
+        working-directory: .
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Clean preinstalled tools
+        working-directory: .
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /opt/google/chrome \
+            /opt/microsoft/msodbcsql* \
+            /usr/lib/postgresql \
+            /usr/lib/mysql \
+            /usr/share/miniconda \
+            /usr/local/share/powershell \
+            /usr/local/graalvm \
+            /usr/local/share/ghcup \
+            /usr/local/lib/ruby \
+            /usr/local/php \
+            /usr/share/sbt \
+            /usr/lib/jvm \
+            /usr/local/share/chromium \
+            /var/lib/docker \
+            /var/lib/apt/lists/* \
+            /var/cache/apt/archives/*.deb || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Build grh-compact
         run: lake build
-      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
-        working-directory: .
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Paranoid proof check (grh-compact)
         run: lake check --paranoid
       - name: Package grh-compact
@@ -93,13 +153,43 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install bubblewrap
+        working-directory: .
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Clean preinstalled tools
+        working-directory: .
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /opt/google/chrome \
+            /opt/microsoft/msodbcsql* \
+            /usr/lib/postgresql \
+            /usr/lib/mysql \
+            /usr/share/miniconda \
+            /usr/local/share/powershell \
+            /usr/local/graalvm \
+            /usr/local/share/ghcup \
+            /usr/local/lib/ruby \
+            /usr/local/php \
+            /usr/share/sbt \
+            /usr/lib/jvm \
+            /usr/local/share/chromium \
+            /var/lib/docker \
+            /var/lib/apt/lists/* \
+            /var/cache/apt/archives/*.deb || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Build grh
         run: lake build
-      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
-        working-directory: .
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Paranoid proof check (grh)
         run: lake check --paranoid
       - name: Package grh
@@ -125,13 +215,43 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install bubblewrap
+        working-directory: .
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap
+      - name: Clean preinstalled tools
+        working-directory: .
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /opt/google/chrome \
+            /opt/microsoft/msodbcsql* \
+            /usr/lib/postgresql \
+            /usr/lib/mysql \
+            /usr/share/miniconda \
+            /usr/local/share/powershell \
+            /usr/local/graalvm \
+            /usr/local/share/ghcup \
+            /usr/local/lib/ruby \
+            /usr/local/php \
+            /usr/share/sbt \
+            /usr/lib/jvm \
+            /usr/local/share/chromium \
+            /var/lib/docker \
+            /var/lib/apt/lists/* \
+            /var/cache/apt/archives/*.deb || true
+          sudo apt-get clean || true
+          df -h /
+      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
+        working-directory: .
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Get Mathlib cache
         run: lake exe cache get
       - name: Build grh-compact
         run: lake build
-      - name: Allow unprivileged user namespaces (Ubuntu 24.04)
-        working-directory: .
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Paranoid proof check (grh-compact)
         run: lake check --paranoid
       - name: Package grh-compact
